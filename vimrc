@@ -18,7 +18,7 @@
             Plug 'lukas-reineke/indent-blankline.nvim'
             Plug 'cormacrelf/dark-notify'
             Plug 'christoomey/vim-tmux-navigator'
-            Plug 'nvim-tree/nvim-web-devicons'
+            " Plug 'nvim-tree/nvim-web-devicons'
 
         "}}}
         " Syntax {{{
@@ -69,7 +69,8 @@
             Plug 'saadparwaiz1/cmp_luasnip' " -- snippets completions
             Plug 'hrsh7th/nvim-cmp'
             Plug 'L3MON4D3/LuaSnip'
-            Plug 'norcalli/nvim-colorizer.lua'
+            " Plug 'norcalli/nvim-colorizer.lua'
+            Plug 'catgoose/nvim-colorizer.lua'
 
             Plug 'nvim-lua/plenary.nvim' " -- dependency
             Plug 'windwp/nvim-spectre' " -- find and replace

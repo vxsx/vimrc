@@ -2,8 +2,12 @@ local web = { "biome-check", "prettierd", "prettier", stop_after_first = true }
 
 require("conform").setup({
 	formatters = {
+		-- On stdin Biome doesn't load the Tailwind theme, so it sorts the theme's own classes
+		-- as unknown and fights `biome check` run on the files.
 		["biome-check"] = {
 			require_cwd = true,
+			stdin = false,
+			args = { "check", "--write", "$FILENAME" },
 		},
 	},
 	format_on_save = {
