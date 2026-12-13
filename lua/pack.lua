@@ -49,7 +49,6 @@ vim.pack.add({
 
 	-- Editing
 	gh("michaeljsmith/vim-indent-object"),
-	gh("Valloric/MatchTagAlways"),
 	gh("wellle/targets.vim"),
 
 	-- LSP / completion / formatting
@@ -67,4 +66,18 @@ vim.pack.add({
 	gh("windwp/nvim-spectre"), -- find and replace
 	gh("stevearc/conform.nvim"),
 	gh("rachartier/tiny-inline-diagnostic.nvim"),
+})
+
+-- MatchTagAlways is a Python plugin: loading it starts nvim's Python provider,
+-- which costs ~100ms. Install it, but only load it once a buffer with one of its
+-- filetypes opens (keep this list in sync with g:mta_filetypes in vimrc).
+vim.pack.add({ gh("Valloric/MatchTagAlways") }, { load = function() end })
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = { "html", "xhtml", "xml" },
+	once = true,
+	callback = function()
+		vim.cmd.packadd("MatchTagAlways")
+		-- the plugin's own FileType autocmd only covers buffers opened after this one
+		vim.fn["MatchTagAlways#Setup"]()
+	end,
 })
