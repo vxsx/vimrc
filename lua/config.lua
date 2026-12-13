@@ -14,6 +14,8 @@ require("colorizer").setup({
 		"lua",
 		"vim",
 	},
+	-- leave LSP colors (tailwind classes) to nvim's built-in vim.lsp.document_color
+	display = { disable_document_color = false },
 })
 
 require("plugins.lspsaga")

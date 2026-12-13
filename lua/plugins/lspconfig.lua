@@ -1,6 +1,11 @@
 -- Set up lspconfig.
 local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
+-- vim-tsx sets ft=typescript.tsx, which language servers don't know as a language id.
+local function language_id(_, ft)
+	return ft == "typescript.tsx" and "typescriptreact" or ft
+end
+
 -- Formatting is left to conform (biome / prettier).
 local function ts_on_init(client)
 	if client.server_capabilities then
@@ -41,9 +46,7 @@ vim.api.nvim_create_autocmd("FileType", {
 				cmd = { vim.fs.joinpath(root, "node_modules/.bin/tsc"), "--lsp", "--stdio" },
 				root_dir = root,
 				capabilities = capabilities,
-				get_language_id = function(_, ft)
-					return ft == "typescript.tsx" and "typescriptreact" or ft
-				end,
+				get_language_id = language_id,
 				on_init = ts_on_init,
 			}, { bufnr = args.buf })
 		end)
@@ -72,6 +75,7 @@ vim.lsp.config("tailwindcss", {
 	capabilities = capabilities,
 	-- Color swatches for classes come from nvim's built-in LSP document colors.
 	filetypes = { "svelte", "typescript", "typescriptreact", "typescript.tsx" },
+	get_language_id = language_id,
 })
 
 vim.lsp.config("svelte", {
@@ -94,10 +98,5 @@ vim.lsp.config("lua_ls", {
 
 vim.lsp.config("biome", {
 	capabilities = capabilities,
-	get_language_id = function(_, ftype)
-		if ftype == "typescript.tsx" then
-			return "typescriptreact"
-		end
-		return ftype
-	end,
+	get_language_id = language_id,
 })
