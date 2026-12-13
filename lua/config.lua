@@ -10,7 +10,7 @@ require("colorizer").setup({
 		"css",
 		"scss",
 		"typescript",
-		"typescript.tsx",
+		"typescriptreact",
 		"lua",
 		"vim",
 	},

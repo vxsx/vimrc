@@ -92,10 +92,6 @@
       "rev": "4119c553923212cc67f4e135e6f946dc3ec0a4d6",
       "src": "https://github.com/edkolev/tmuxline.vim"
     },
-    "typescript-vim": {
-      "rev": "4740441db1e070ef8366c888c658000dd032e4cb",
-      "src": "https://github.com/leafgarland/typescript-vim"
-    },
     "vim-airline": {
       "rev": "059052c8ed4252e90398271c831a9aafd35a84c9",
       "src": "https://github.com/vim-airline/vim-airline"
@@ -143,10 +139,6 @@
     "vim-tmux-navigator": {
       "rev": "fb217852efb294a50a10507fc8d53709696b6e23",
       "src": "https://github.com/christoomey/vim-tmux-navigator"
-    },
-    "vim-tsx": {
-      "rev": "77c89c42e189fefd3c9a632b37b7e3b3b9edf918",
-      "src": "https://github.com/ianks/vim-tsx"
     }
   }
 }

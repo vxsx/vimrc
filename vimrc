@@ -286,6 +286,35 @@ function! s:HighlightTweaks() abort
     hi typescriptReserved guifg=#859900 guibg=NONE guisp=NONE cterm=NONE gui=NONE
     hi! link typescriptParens Operator
     hi! link typescriptNull Type
+
+    " nvim's built-in TypeScript grammar, recoloured towards the old typescript-vim
+    " look (picked side by side; groups not listed keep the built-in colour).
+    " NONE rather than Normal: a link to Normal brings Normal's background along,
+    " which would punch holes in the cursorline.
+    hi! link typescriptObjectLabel            NONE
+    hi! link typescriptFuncCallArg            NONE
+    hi! link typescriptMember                 NONE
+    hi! link typescriptCall                   NONE
+    hi! link typescriptVariable               StorageClass
+    hi! link tsxIntrinsicTagName              Function
+    hi! link typescriptFuncName               NONE
+    hi! link tsxCloseTag                      Function
+    hi! link typescriptDestructureVariable    NONE
+    hi! link tsxTag                           Function
+    hi! link typescriptTypeBrackets           Identifier
+    hi! link typescriptArrowFunc              Operator
+    hi! link typescriptTemplateSB             Delimiter
+    hi! link typescriptCastKeyword            Statement
+    hi! link typescriptExceptions             Special
+    hi! link typescriptTypeArguments          Exception
+    hi! link typescriptRegexpQuantifier       String
+    hi! link typescriptTry                    Special
+    hi! link typescriptRegexpBoundary         String
+    hi! link typescriptInterfaceTypeParameter Operator
+    hi! link typescriptClassTypeParameter     Operator
+    hi! link typescriptFuncType               NONE
+    hi! link typescriptFuncTypeArrow          Operator
+    hi! link typescriptOptionalMark           NONE
 endfunction
 augroup HighlightTweaks
     au!

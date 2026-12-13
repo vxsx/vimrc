@@ -31,8 +31,6 @@ vim.pack.add({
 	gh("hail2u/vim-css3-syntax"),
 	gh("pangloss/vim-javascript"),
 	gh("mxw/vim-jsx"),
-	gh("leafgarland/typescript-vim"),
-	gh("ianks/vim-tsx"),
 	gh("jxnblk/vim-mdx-js"),
 	gh("evanleck/vim-svelte"),
 	gh("prisma/vim-prisma"),

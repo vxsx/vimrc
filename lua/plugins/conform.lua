@@ -25,6 +25,7 @@ require("conform").setup({
 		markdown = web,
 		javascript = web,
 		typescript = web,
+		typescriptreact = web,
 		json = web,
 		scss = web,
 		css = web,
