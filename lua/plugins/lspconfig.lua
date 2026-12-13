@@ -79,11 +79,6 @@ vim.lsp.config("svelte", {
 	filetypes = { "svelte" },
 })
 
--- vim.lsp.config("grammarly", {
--- 	capabilities = capabilities,
--- 	filetypes = { "rst", "markdown" },
--- })
-
 vim.lsp.config("lua_ls", {
 	capabilities = capabilities,
 	filetypes = { "lua" },
