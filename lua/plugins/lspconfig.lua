@@ -1,19 +1,11 @@
 -- Set up lspconfig.
 local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
-vim.lsp.handlers["textDocument/semanticTokens/full"] = function() end
-
+-- Formatting is left to conform (biome / prettier).
 local function ts_on_init(client)
 	if client.server_capabilities then
-		client.server_capabilities.semanticTokensProvider = nil
-		client.server_capabilities.document_formatting = false
-		client.server_capabilities.document_range_formatting = false
-		client.server_capabilities.documentFormattingProvider = false -- 0.8 and later
+		client.server_capabilities.documentFormattingProvider = false
 	end
-end
-
-local function ts_on_attach(client)
-	client.server_capabilities.semanticTokensProvider = nil
 end
 
 -- TypeScript 7 ships no tsserver.js, so ts_ls silently falls back to its own old bundled TS.
@@ -35,7 +27,6 @@ vim.lsp.config("ts_ls", {
 		end)
 	end,
 	on_init = ts_on_init,
-	on_attach = ts_on_attach,
 })
 
 vim.api.nvim_create_autocmd("FileType", {
@@ -54,7 +45,6 @@ vim.api.nvim_create_autocmd("FileType", {
 					return ft == "typescript.tsx" and "typescriptreact" or ft
 				end,
 				on_init = ts_on_init,
-				on_attach = ts_on_attach,
 			}, { bufnr = args.buf })
 		end)
 	end,
@@ -80,10 +70,8 @@ vim.lsp.config("prismals", {
 
 vim.lsp.config("tailwindcss", {
 	capabilities = capabilities,
+	-- Color swatches for classes come from nvim's built-in LSP document colors.
 	filetypes = { "svelte", "typescript", "typescriptreact", "typescript.tsx" },
-	on_attach = function(_, bufnr)
-		require("tailwindcss-colors").buf_attach(bufnr)
-	end,
 })
 
 vim.lsp.config("svelte", {
@@ -118,10 +106,3 @@ vim.lsp.config("biome", {
 		return ftype
 	end,
 })
-
--- vim.api.nvim_create_autocmd("BufWritePre", {
---     buffer = buffer,
---     callback = function()
---         vim.lsp.buf.format { async = false }
---     end
--- })

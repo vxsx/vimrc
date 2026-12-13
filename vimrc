@@ -1,14 +1,10 @@
 " Plugin initialization {{{
-    set nocompatible
-    filetype off
     " Initialize vim-plug
     call plug#begin('~/.vim/bundle')
 
     " Plugins {{{
         " Colorschemes {{{
-            " Plug 'EdenEast/nightfox.nvim'
             Plug 'vxsx/vim-solarized8'
-            Plug 'f-person/auto-dark-mode.nvim'
         "}}}
         " UI {{{
             Plug 'vim-airline/vim-airline'
@@ -18,8 +14,6 @@
             Plug 'lukas-reineke/indent-blankline.nvim'
             Plug 'cormacrelf/dark-notify'
             Plug 'christoomey/vim-tmux-navigator'
-            " Plug 'nvim-tree/nvim-web-devicons'
-
         "}}}
         " Syntax {{{
             Plug 'cakebaker/scss-syntax.vim', { 'for': ['scss'] }
@@ -35,84 +29,37 @@
         " Git {{{
             Plug 'tpope/vim-fugitive', { 'on': 'Git' }
         "}}}
-        " Config / Linting {{{
-            Plug 'editorconfig/editorconfig-vim'
-        "}}}
         " Navigation {{{
             Plug 'ctrlpvim/ctrlp.vim'
             Plug 'mileszs/ack.vim', { 'on': 'Ack' }
         "}}}
         " Snippets {{{
-            Plug 'MarcWeber/vim-addon-mw-utils'
-            Plug 'tomtom/tlib_vim'
             Plug 'vxsx/vim-snippets'
         "}}}
         " Editing / Formatting {{{
-            Plug 'tomtom/tcomment_vim', { 'on': 'TComment' }
             Plug 'michaeljsmith/vim-indent-object'
             Plug 'Valloric/MatchTagAlways'
-            Plug 'chrisbra/matchit'
             Plug 'wellle/targets.vim'
-            Plug 'sjl/gundo.vim'
         "}}}
-        " Experimental {{{
+        " LSP / completion {{{
             Plug 'neovim/nvim-lspconfig'
             Plug 'glepnir/lspsaga.nvim', { 'branch': 'main' }
             Plug 'williamboman/mason.nvim'
             Plug 'williamboman/mason-lspconfig.nvim'
+            Plug 'hrsh7th/nvim-cmp'
             Plug 'hrsh7th/cmp-nvim-lsp'
             Plug 'hrsh7th/cmp-buffer'
-            Plug 'hrsh7th/cmp-path'
-            Plug 'hrsh7th/cmp-cmdline'
-            Plug 'hrsh7th/cmp-nvim-lua' " -- nvim config completions
-            Plug 'hrsh7th/cmp-nvim-lsp' ", -- lsp completions
-            Plug 'saadparwaiz1/cmp_luasnip' " -- snippets completions
-            Plug 'hrsh7th/nvim-cmp'
+            Plug 'saadparwaiz1/cmp_luasnip'
             Plug 'L3MON4D3/LuaSnip'
-            " Plug 'norcalli/nvim-colorizer.lua'
             Plug 'catgoose/nvim-colorizer.lua'
-
-            Plug 'nvim-lua/plenary.nvim' " -- dependency
+            Plug 'nvim-lua/plenary.nvim' " -- dependency of spectre
             Plug 'windwp/nvim-spectre' " -- find and replace
-
             Plug 'stevearc/conform.nvim'
-
-            " Plug 'github/copilot.vim'
-
-            Plug 'MunifTanjim/nui.nvim'
-            " Plug 'Bryley/neoai.nvim'
-
-            " Plug 'folke/trouble.nvim'
-
-            Plug 'themaxmarchuk/tailwindcss-colors.nvim'
             Plug 'rachartier/tiny-inline-diagnostic.nvim'
         "}}}
-        " AI {{{
-
-            Plug 'folke/snacks.nvim'
-            " Plug 'NickvanDyke/opencode.nvim'
-            " Plug 'coder/claudecode.nvim'
-
-            " Plug 'nvim-treesitter/nvim-treesitter'
-            " Plug 'stevearc/dressing.nvim'
-            " Plug 'nvim-lua/plenary.nvim'
-            " Plug 'MunifTanjim/nui.nvim'
-            " Plug 'MeanderingProgrammer/render-markdown.nvim'
-
-            " Optional deps
-            " Plug 'hrsh7th/nvim-cmp'
-            " Plug 'nvim-tree/nvim-web-devicons' "or Plug 'echasnovski/mini.icons'
-            " Plug 'HakonHarnes/img-clip.nvim'
-            " Plug 'zbirenbaum/copilot.lua'
-
-            " Yay, pass source=true if you want to build from source
-            " Plug 'yetone/avante.nvim', { 'branch': 'main', 'do': 'make' }
-        " }}}
     "}}}
 
     call plug#end()
-
-    filetype plugin indent on     " required
 "}}}
 " Basic rules {{{
     " the title of the window will be set to the value of 'titlestring'
@@ -124,13 +71,6 @@
     " yank into system clipboard by default
     set clipboard+=unnamed
 
-    if $TMUX == ''
-    else
-        " tmux and truecolor aren't ok
-        " this handles the full length lines
-        set t_ut=
-    endif
-
     " make it easy
     nmap <Space> :
     nmap Y yy
@@ -138,14 +78,12 @@
     map q: :q
 "}}}
 " Appearance {{{
-    syntax on
     set synmaxcol=300 " Syntax coloring lines that are too long just slows down the world
     set cursorline
     set signcolumn=no
 
     set visualbell
     set scrolloff=3
-    set showcmd
 
     set completeopt-=preview
 
@@ -153,9 +91,6 @@
 
     set numberwidth=5
 
-    " Status bar {{{
-        set laststatus=2
-    "}}}
     " Colorscheme {{{
         set termguicolors
         try
@@ -188,26 +123,14 @@
 
     " Invisible characters
     set list
-    if has('multi_byte')
-        set listchars=tab:\ \ ,trail:·,extends:→,nbsp:×
-    endif
-    if has("linebreak")
-        let &sbr = nr2char(8618).' '  " Show ↪ at the beginning of wrapped lines
-    endif
-
-    " allow backspacing over everything in insert mode
-    set backspace=indent,eol,start
-
-    " load the plugin and indent settings for the detected filetype
-    filetype plugin indent on
+    set listchars=tab:\ \ ,trail:·,extends:→,nbsp:×
+    let &sbr = nr2char(8618).' '  " Show ↪ at the beginning of wrapped lines
 
     " indent
     vnoremap < <gv
     vnoremap > >gv
 "}}}
 " Searching and Replacing {{{
-    set hlsearch
-    set incsearch
     set ignorecase
     set smartcase
 
@@ -310,13 +233,7 @@
     au BufNewFile,BufRead *.lancet set ft=dosini
     au BufNewFile,BufRead .babelrc set ft=javascript
     au BufRead .prettierrc set ft=json
-    " Reload snippets when editing snippets file
-    au! BufWritePost *.snippet call ReloadAllSnippets()
     au! BufRead,BufNewFile *.json set ft=json
-
-    " Automatically reload file if it was changed on disc
-    " and was saved already in the editor
-    set autoread
 "}}}
 " Directories for swp files {{{
     set backupdir=~/.vim/backup
@@ -333,15 +250,14 @@
 "}}}
 
 " Plugins {{{
-    " TComment {{{
-        map <silent> // :TComment<CR>
+    " Commenting (built in: gc / gcc) {{{
+        nmap <silent> // gcc
+        xmap <silent> // gc
     "}}}
     " ZoomWin configuration {{{
         map <Leader><Leader> :ZoomWin<CR>
-        if has('nvim')
-            " removed 'key', 'oft', 'sn', 'tx' options which do not work with nvim
-            let g:zoomwin_localoptlist = ["ai","ar","bh","bin","bl","bomb","bt","cfu","ci","cin","cink","cino","cinw","cms","com","cpt","diff","efm", "eol","ep","et","fenc","fex","ff","flp","fo","ft","gp","imi","ims","inde","inex","indk","inf","isk","kmp","lisp", "mps","ml","ma","mod","nf","ofu","pi","qe","ro","sw","si","sts","spc","spf","spl","sua","swf","smc","syn","ts","tw","udf","wfh","wfw","wm"]
-        endif
+        " removed 'key', 'oft', 'sn', 'tx' options which do not work with nvim
+        let g:zoomwin_localoptlist = ["ai","ar","bh","bin","bl","bomb","bt","cfu","ci","cin","cink","cino","cinw","cms","com","cpt","diff","efm", "eol","ep","et","fenc","fex","ff","flp","fo","ft","gp","imi","ims","inde","inex","indk","inf","isk","kmp","lisp", "mps","ml","ma","mod","nf","ofu","pi","qe","ro","sw","si","sts","spc","spf","spl","sua","swf","smc","syn","ts","tw","udf","wfh","wfw","wm"]
     "}}}
     " Fugitive {{{
         autocmd User fugitive
@@ -350,12 +266,11 @@
           \ endif
         autocmd BufReadPost fugitive://* set bufhidden=delete
     "}}}
-    " Gundo {{{
-        nnoremap <Leader>gu :GundoToggle<CR>
-        let g:gundo_prefer_python3 = 1
+    " Undo tree (built in, loaded on first use; toggles) {{{
+        nnoremap <silent> <Leader>gu :packadd nvim.undotree <Bar> Undotree<CR>
     "}}}
     " JSON {{{
-        let g:vim_json_syntax_conceal = 0
+        let g:vim_json_conceal = 0
     "}}}
     " Vim Javascript {{{
         let g:javascript_plugin_jsdoc = 1
@@ -381,18 +296,9 @@
         let g:airline_symbols.maxlinenr = ''
         let g:airline_symbols.linenr = ' '
         let g:airline_section_z = airline#section#create(['%p%%', 'linenr', 'maxlinenr'])
-        let g:airline#extensions#bufferline#enabled = 0
         let g:airline#extensions#branch#enabled = 1
-        let g:airline#extensions#tagbar#enabled = 0
-        let g:airline#extensions#csv#enabled = 0
-        let g:airline#extensions#hunks#non_zero_only = 1
-        let g:airline#extensions#virtualenv#enabled = 0
-        let g:airline#extensions#eclim#enabled = 0
         let g:airline#extensions#tabline#enabled = 0
         let g:airline#extensions#tmuxline#enabled = 1
-        let g:airline#extensions#nrrwrgn#enabled = 0
-        let g:airline#extensions#ale#enabled = 1
-        let g:airline#extensions#coc#enabled = 0
 
         let g:airline_skip_empty_sections = 1
         let g:airline#parts#ffenc#skip_expected_string='utf-8[unix]'
@@ -406,20 +312,14 @@
             \ 'space' : ' ' }
     "}}}
     " Toggle Cursor {{{
-        if has('nvim')
-            set guicursor=n-v-c:block-Cursor/lCursor,i-ci-ve:ver25-Cursor2/lCursor2,r-cr:hor20,o:hor50
-        endif
+        set guicursor=n-v-c:block-Cursor/lCursor,i-ci-ve:ver25-Cursor2/lCursor2,r-cr:hor20,o:hor50
     "}}}
     " Ack {{{
         let g:ackprg = 'ag --nogroup --hidden --nocolor --column --ignore-dir .git --ignore-dir apps/app/coverage --ignore-dir .pnpm-store --ignore-dir build'
     "}}}
     " Typescript {{{
         autocmd FileType typescript setlocal completeopt+=menu,preview
-    "}}}
-    " Copilot "{{{
-        imap <silent><script><expr> <C-J> copilot#Accept("\<CR>")
-        let g:copilot_no_tab_map = v:true
-        highlight CopilotSuggestion guifg=#95A0A1 ctermfg=8
+        autocmd FileType typescript,typescriptreact compiler tsc | setlocal makeprg=npx\ tsc
     "}}}
     " MatchTagAlways "{{{
         let g:mta_filetypes = {
@@ -428,62 +328,29 @@
         \ 'xml' : 1,
         \}
     "}}}
-    " Trouble "{{{
-        autocmd FileType typescript,typescriptreact compiler tsc | setlocal makeprg=npx\ tsc
-    "}}}
 " }}}
 " Disabled options {{{
     " Setting this below makes it sow that error messages don't disappear after one second on startup.
     " set debug=msg
 
-
-    " The following beast is something i didn't write... it will return the
-    " syntax highlighting group that the current `thing` under the cursor
-    " belongs to -- very useful for figuring out what to change as far as
-    " syntax highlighting goes.
-    " nmap <silent> <Leader>qq :echo "hi<" . synIDattr(synID(line("."),col("."),1),"name") . '> trans<' . synIDattr(synID(line("."),col("."),0),"name") . "> lo<" . synIDattr(synIDtrans(synID(line("."),col("."),1)),"name") . ">"<CR>
-    nmap <silent> <Leader>qq :TSHighlightCapturesUnderCursor<CR>
+    " show the syntax / treesitter / LSP highlight groups under the cursor
+    nmap <silent> <Leader>qq :Inspect<CR>
+    nnoremap <F10> :Inspect<CR>
 "}}}
 
-" make it green instead of bold red
-hi typescriptReserved guifg=#859900	guibg=NONE guisp=NONE cterm=NONE gui=NONE
-" fix typescript syntax in nvim@0.5.0
-" hi link typescriptReserved Keyword
-hi link typescriptParens Operator
-hi link typescriptNull Type
-hi link CocFadeOut SpellBad
-
-
-" TODO move to trouble.lua
-hi TroubleFsBasename guifg=#E1D6F8 guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroubleFsCount guifg=#E1D6F8 guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroubleFsFilename guifg=#E1D6F8 guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroubleFsSource guifg=#E1D6F8 guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroubleIconArray guifg=NONE guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroubleIconBoolean guifg=NONE guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroubleIconClass guifg=NONE guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroubleIconConstant guifg=NONE guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroubleIconConstructor guifg=NONE guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroubleIconFunction guifg=NONE guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroubleIconNamespace guifg=NONE guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroubleIconNull guifg=NONE guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroubleIconNumber guifg=NONE guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroubleIconObject guifg=NONE guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroubleIconOperator guifg=#B968FC guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroubleIndentFoldClosed guifg=#B968FC guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroubleIndentFoldOpen guifg=#B968FC guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroubleIndentLast guifg=#B968FC guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroubleIndentMiddle guifg=#B968FC guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroubleIndentTop guifg=#B968FC guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroubleIndentWs guifg=#E1D6F8 guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroubleNormal guifg=#E1D6F8 guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroubleNormalNC guifg=#E1D6F8 guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroublePos guifg=#E1D6F8 guibg=none guisp=NONE blend=NONE gui=NONE
-hi TroublePreview guifg=#E1D6F8 guibg=none guisp=NONE blend=NONE gui=NONE
-
-nnoremap <F10> :echo "hi<" . synIDattr(synID(line("."),col("."),1),"name") . '> trans<'
-\ . synIDattr(synID(line("."),col("."),0),"name") . "> lo<"
-\ . synIDattr(synIDtrans(synID(line("."),col("."),1)),"name") . ">"<CR>
+" Highlight tweaks, re-applied whenever the colorscheme reloads (dark-notify
+" switching 'background' reloads it, which would otherwise drop them)
+function! s:HighlightTweaks() abort
+    " make it green instead of bold red
+    hi typescriptReserved guifg=#859900 guibg=NONE guisp=NONE cterm=NONE gui=NONE
+    hi! link typescriptParens Operator
+    hi! link typescriptNull Type
+endfunction
+augroup HighlightTweaks
+    au!
+    au ColorScheme * call s:HighlightTweaks()
+augroup END
+call s:HighlightTweaks()
 
 
 " i'm shit at typing
@@ -498,9 +365,5 @@ iabbrev environemnt environment
 iabbrev ligth light
 iabbrev rigth right
 
-lua << EOF
-local home_dir = os.getenv("HOME")
-package.path = home_dir .. "/.vim/?.lua;" .. package.path
-
-require('lua/init')
-EOF
+" ~/.vim/lua/config.lua (~/.vim is on 'runtimepath')
+lua require("config")

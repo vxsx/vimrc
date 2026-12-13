@@ -1,5 +1,4 @@
 backup/
-bundle/*
-!bundle/vundle
+bundle/
 .netrwhist
 .DS_store
