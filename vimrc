@@ -1,65 +1,6 @@
-" Plugin initialization {{{
-    " Initialize vim-plug
-    call plug#begin('~/.vim/bundle')
-
-    " Plugins {{{
-        " Colorschemes {{{
-            Plug 'vxsx/vim-solarized8'
-        "}}}
-        " UI {{{
-            Plug 'vim-airline/vim-airline'
-            Plug 'vim-airline/vim-airline-themes'
-            Plug 'edkolev/tmuxline.vim'
-            Plug 'regedarek/ZoomWin'
-            Plug 'lukas-reineke/indent-blankline.nvim'
-            Plug 'cormacrelf/dark-notify'
-            Plug 'christoomey/vim-tmux-navigator'
-        "}}}
-        " Syntax {{{
-            Plug 'cakebaker/scss-syntax.vim', { 'for': ['scss'] }
-            Plug 'hail2u/vim-css3-syntax', { 'for': ['scss'] }
-            Plug 'pangloss/vim-javascript', { 'for': ['javascript'] }
-            Plug 'mxw/vim-jsx', { 'for': ['javascript'] }
-            Plug 'leafgarland/typescript-vim'
-            Plug 'ianks/vim-tsx'
-            Plug 'jxnblk/vim-mdx-js'
-            Plug 'evanleck/vim-svelte', {'branch': 'main'}
-            Plug 'prisma/vim-prisma'
-        "}}}
-        " Git {{{
-            Plug 'tpope/vim-fugitive', { 'on': 'Git' }
-        "}}}
-        " Navigation {{{
-            Plug 'ctrlpvim/ctrlp.vim'
-            Plug 'mileszs/ack.vim', { 'on': 'Ack' }
-        "}}}
-        " Snippets {{{
-            Plug 'vxsx/vim-snippets'
-        "}}}
-        " Editing / Formatting {{{
-            Plug 'michaeljsmith/vim-indent-object'
-            Plug 'Valloric/MatchTagAlways'
-            Plug 'wellle/targets.vim'
-        "}}}
-        " LSP / completion {{{
-            Plug 'neovim/nvim-lspconfig'
-            Plug 'glepnir/lspsaga.nvim', { 'branch': 'main' }
-            Plug 'williamboman/mason.nvim'
-            Plug 'williamboman/mason-lspconfig.nvim'
-            Plug 'hrsh7th/nvim-cmp'
-            Plug 'hrsh7th/cmp-nvim-lsp'
-            Plug 'hrsh7th/cmp-buffer'
-            Plug 'saadparwaiz1/cmp_luasnip'
-            Plug 'L3MON4D3/LuaSnip'
-            Plug 'catgoose/nvim-colorizer.lua'
-            Plug 'nvim-lua/plenary.nvim' " -- dependency of spectre
-            Plug 'windwp/nvim-spectre' " -- find and replace
-            Plug 'stevearc/conform.nvim'
-            Plug 'rachartier/tiny-inline-diagnostic.nvim'
-        "}}}
-    "}}}
-
-    call plug#end()
+" Plugins {{{
+    " the list, and how to update them: ~/.vim/lua/pack.lua
+    lua require("pack")
 "}}}
 " Basic rules {{{
     " the title of the window will be set to the value of 'titlestring'

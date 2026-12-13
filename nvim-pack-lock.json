@@ -1,0 +1,152 @@
+{
+  "plugins": {
+    "LuaSnip": {
+      "rev": "8f449f085441b134cc7c14f7b4cb55b881f6871a",
+      "src": "https://github.com/L3MON4D3/LuaSnip"
+    },
+    "MatchTagAlways": {
+      "rev": "352eb479a4ad1608e0880b79ab2357aac2cf4bed",
+      "src": "https://github.com/Valloric/MatchTagAlways"
+    },
+    "ZoomWin": {
+      "rev": "da618cba6cee26ab237a048786ffb5c35937da91",
+      "src": "https://github.com/regedarek/ZoomWin"
+    },
+    "ack.vim": {
+      "rev": "36e40f9ec91bdbf6f1adf408522a73a6925c3042",
+      "src": "https://github.com/mileszs/ack.vim"
+    },
+    "cmp-buffer": {
+      "rev": "b74fab3656eea9de20a9b8116afa3cfc4ec09657",
+      "src": "https://github.com/hrsh7th/cmp-buffer"
+    },
+    "cmp-nvim-lsp": {
+      "rev": "cbc7b02bb99fae35cb42f514762b89b5126651ef",
+      "src": "https://github.com/hrsh7th/cmp-nvim-lsp"
+    },
+    "cmp_luasnip": {
+      "rev": "98d9cb5c2c38532bd9bdb481067b20fea8f32e90",
+      "src": "https://github.com/saadparwaiz1/cmp_luasnip"
+    },
+    "conform.nvim": {
+      "rev": "dca1a190aa85f9065979ef35802fb77131911106",
+      "src": "https://github.com/stevearc/conform.nvim"
+    },
+    "ctrlp.vim": {
+      "rev": "3739dcd638f457559d5a1ae1e398276175694e4b",
+      "src": "https://github.com/ctrlpvim/ctrlp.vim"
+    },
+    "dark-notify": {
+      "rev": "65a27ed5bfadeb224a888e3897e43c840c87ce83",
+      "src": "https://github.com/cormacrelf/dark-notify"
+    },
+    "indent-blankline.nvim": {
+      "rev": "d28a3f70721c79e3c5f6693057ae929f3d9c0a03",
+      "src": "https://github.com/lukas-reineke/indent-blankline.nvim"
+    },
+    "lspsaga.nvim": {
+      "rev": "e6c04f88836d79f2fd7e46fd170e7ee986c789d4",
+      "src": "https://github.com/glepnir/lspsaga.nvim"
+    },
+    "mason-lspconfig.nvim": {
+      "rev": "51feb0ada33d18f3c5c71ffb46005dbf8b33bef4",
+      "src": "https://github.com/williamboman/mason-lspconfig.nvim"
+    },
+    "mason.nvim": {
+      "rev": "e54f5bf5f12c560da31c17eee5b3e1bd369f3ff9",
+      "src": "https://github.com/williamboman/mason.nvim"
+    },
+    "nvim-cmp": {
+      "rev": "a1d504892f2bc56c2e79b65c6faded2fd21f3eca",
+      "src": "https://github.com/hrsh7th/nvim-cmp"
+    },
+    "nvim-colorizer.lua": {
+      "rev": "72a05f62c52241bc7441c820eb53946f92b2e6a4",
+      "src": "https://github.com/catgoose/nvim-colorizer.lua"
+    },
+    "nvim-lspconfig": {
+      "rev": "451d4ef9abd4f0f08e379ef0d55d1c391b6125a7",
+      "src": "https://github.com/neovim/nvim-lspconfig"
+    },
+    "nvim-spectre": {
+      "rev": "72f56f7585903cd7bf92c665351aa585e150af0f",
+      "src": "https://github.com/windwp/nvim-spectre"
+    },
+    "plenary.nvim": {
+      "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
+      "src": "https://github.com/nvim-lua/plenary.nvim"
+    },
+    "scss-syntax.vim": {
+      "rev": "a6515bad76259f34d885d1f54cdd82c1dd98d91a",
+      "src": "https://github.com/cakebaker/scss-syntax.vim"
+    },
+    "targets.vim": {
+      "rev": "6325416da8f89992b005db3e4517aaef0242602e",
+      "src": "https://github.com/wellle/targets.vim"
+    },
+    "tiny-inline-diagnostic.nvim": {
+      "rev": "147af4e49f51dd48f41972de26552872b8ba7b25",
+      "src": "https://github.com/rachartier/tiny-inline-diagnostic.nvim"
+    },
+    "tmuxline.vim": {
+      "rev": "4119c553923212cc67f4e135e6f946dc3ec0a4d6",
+      "src": "https://github.com/edkolev/tmuxline.vim"
+    },
+    "typescript-vim": {
+      "rev": "4740441db1e070ef8366c888c658000dd032e4cb",
+      "src": "https://github.com/leafgarland/typescript-vim"
+    },
+    "vim-airline": {
+      "rev": "1586662296c9dc946083e17cb6a4ef0b3e7c0d68",
+      "src": "https://github.com/vim-airline/vim-airline"
+    },
+    "vim-airline-themes": {
+      "rev": "a9aa25ce323b2dd04a52706f4d1b044f4feb7617",
+      "src": "https://github.com/vim-airline/vim-airline-themes"
+    },
+    "vim-css3-syntax": {
+      "rev": "e84da152abaacc7a3d10d5b23b3f782782e1d6f6",
+      "src": "https://github.com/hail2u/vim-css3-syntax"
+    },
+    "vim-fugitive": {
+      "rev": "3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0",
+      "src": "https://github.com/tpope/vim-fugitive"
+    },
+    "vim-indent-object": {
+      "rev": "8ab36d5ec2a3a60468437a95e142ce994df598c6",
+      "src": "https://github.com/michaeljsmith/vim-indent-object"
+    },
+    "vim-javascript": {
+      "rev": "b26c9edb3563e02f5c0b20580f7cf9743e95b157",
+      "src": "https://github.com/pangloss/vim-javascript"
+    },
+    "vim-jsx": {
+      "rev": "8879e0d9c5ba0e04ecbede1c89f63b7a0efa24af",
+      "src": "https://github.com/mxw/vim-jsx"
+    },
+    "vim-mdx-js": {
+      "rev": "17179d7f2a73172af5f9a8d65b01a3acf12ddd50",
+      "src": "https://github.com/jxnblk/vim-mdx-js"
+    },
+    "vim-prisma": {
+      "rev": "95c5b25066efb34c75bce78698baa371fe0ee7c2",
+      "src": "https://github.com/prisma/vim-prisma"
+    },
+    "vim-snippets": {
+      "rev": "54100811a29811d8c01679427c6256b11d9d2d86",
+      "src": "https://github.com/vxsx/vim-snippets"
+    },
+    "vim-svelte": {
+      "rev": "f6df955ad86583e9751487eb7550fae9e53d2d6b",
+      "src": "https://github.com/evanleck/vim-svelte"
+    },
+    "vim-tmux-navigator": {
+      "rev": "e41c431a0c7b7388ae7ba341f01a0d217eb3a432",
+      "src": "https://github.com/christoomey/vim-tmux-navigator"
+    },
+    "vim-tsx": {
+      "rev": "77c89c42e189fefd3c9a632b37b7e3b3b9edf918",
+      "src": "https://github.com/ianks/vim-tsx"
+    }
+  }
+}
