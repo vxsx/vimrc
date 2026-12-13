@@ -9,18 +9,20 @@
 #
 # https://github.com/vxsx/vimrc
 echo 'Backuping old vim files'
-for i in ~/.vim ~/.vimrc ~/.gvimrc; do [ -e $i ] && mv $i $i.old; done
+for i in ~/.vim ~/.vimrc ~/.gvimrc ~/.config/nvim/init.vim; do [ -e $i ] && mv $i $i.old; done
 echo 'Fetching initial vim files'
-git clone git://github.com/vxsx/vimrc.git ~/.vim
+git clone https://github.com/vxsx/vimrc.git ~/.vim
 echo 'Creating symlinks'
 ln -s ~/.vim/vimrc ~/.vimrc
 ln -s ~/.vim/gvimrc ~/.gvimrc
+mkdir -p ~/.config/nvim
+printf '%s\n' 'set runtimepath^=~/.vim runtimepath+=~/.vim/after' 'let &packpath = &runtimepath' 'source ~/.vimrc' > ~/.config/nvim/init.vim
 chmod u+x ~/.vim/update.sh
 cd ~/.vim
 echo 'Creating backup folder'
 mkdir -p ~/.vim/backup
-echo 'Installing plugins, may warn a bit'
-vim +PlugInstall +qall
+echo 'Installing plugins (needs nvim 0.12+; revisions pinned in nvim-pack-lock.json)'
+nvim --headless +qa
 echo 'Plugins installed'
 echo ''
 echo '    _/_/_/      _/_/    _/      _/  _/_/_/_/  _/'
