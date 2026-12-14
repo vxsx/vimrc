@@ -238,6 +238,8 @@
         let g:airline_symbols.linenr = ' '
         " fugitive loads at startup now (no lazy loading), so the branch shows; no glyph
         let g:airline_symbols.branch = ''
+        " just the branch name: no untracked/dirty markers (skips airline's git status calls)
+        let g:airline#extensions#branch#vcs_checks = []
         let g:airline_section_z = airline#section#create(['%p%%', 'linenr', 'maxlinenr'])
         let g:airline#extensions#branch#enabled = 1
         let g:airline#extensions#tabline#enabled = 0
